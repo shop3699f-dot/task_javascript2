@@ -1,0 +1,155 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <title>ระบบคำนวณค่าบัตรเข้าชม</title>
+
+<style>
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #dff6ff, #b8e7ff, #eafaff);
+        margin: 0;
+        padding: 40px 15px;
+        color: #16466b;
+    }
+
+    .container {
+        max-width: 600px;
+        margin: auto;
+        background: white;
+        padding: 35px;
+        border-radius: 25px;
+        box-shadow: 0 10px 30px rgba(0, 90, 150, 0.15);
+    }
+
+    h2 {
+        text-align: center;
+        color: #087bc1;
+        margin-bottom: 30px;
+    }
+
+    label {
+        display: block;
+        font-weight: bold;
+        margin-bottom: 8px;
+    }
+
+    input {
+        width: 100%;
+        padding: 14px;
+        border: 2px solid #b8dcf5;
+        border-radius: 12px;
+        font-size: 16px;
+        margin-bottom: 20px;
+        outline: none;
+    }
+
+    input:focus {
+        border-color: #078bd5;
+    }
+
+    button {
+        width: 100%;
+        padding: 15px;
+        background: linear-gradient(90deg, #078bd5, #0756c9);
+        color: white;
+        border: none;
+        border-radius: 15px;
+        font-size: 18px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 6px 15px #9acdf0;
+    }
+
+    #summaryResult {
+        background: #e2f5ff;
+        padding: 18px;
+        border-radius: 12px;
+        color: #087bc1;
+        font-size: 22px;
+        font-weight: bold;
+        text-align: center;
+        margin-top: 25px;
+    }
+
+    #alertMessage {
+        text-align: center;
+        color: #e05252;
+        font-weight: bold;
+    }
+
+    .subtitle {
+        text-align: center;
+        color: #66869b;
+        margin-bottom: 25px;
+    }
+</style>
+</head>
+</head>
+<body>
+
+    <h2>ระบบคำนวณค่าบัตรเข้าชมสถานที่ท่องเที่ยว</h2>
+    <label>อายุผู้เข้าชม:</label>
+    <input type="number" id="visitorAge" placeholder="กรอกอายุ">
+    <br><br>
+
+    <label>จำนวนบัตรที่ต้องการจอง:</label>
+    <input type="number" id="ticketQty" placeholder="กรอกจำนวนบัตร">
+    <br><br>
+
+    <button id="btnCalculate">คำนวณค่าบริการ</button>
+
+    <p id="summaryResult"></p>
+    <p id="alertMessage"></p>
+
+    <script>
+        function calculatePrice(qty, pricePerTicket) {
+            return qty * pricePerTicket;
+        }
+
+        const visitorAge = document.getElementById("visitorAge");
+        const ticketQty = document.getElementById("ticketQty");
+        const btnCalculate = document.getElementById("btnCalculate");
+        const summaryResult = document.getElementById("summaryResult");
+        const alertMessage = document.getElementById("alertMessage");
+
+        btnCalculate.addEventListener("click", function() {
+
+            let age = Number(visitorAge.value);
+            let qty = Number(ticketQty.value);
+
+            if (qty <= 0) {
+                alert("กรุณาระบุจำนวนบัตรอย่างน้อย 1 ใบ");
+                summaryResult.innerText = "";
+                alertMessage.innerText = "กรุณากรอกจำนวนบัตรให้ถูกต้อง";
+                return;
+            }
+
+            let pricePerTicket;
+
+            if (age < 18) {
+                pricePerTicket = 50;
+            } else {
+                pricePerTicket = 100;
+            }
+
+            let total = calculatePrice(qty, pricePerTicket);
+
+            summaryResult.innerText = "ยอดชำระทั้งหมด: " + total + " บาท";
+            alertMessage.innerText = "ราคาบัตรใบละ " + pricePerTicket + " บาท";
+
+        });
+
+    </script>
+</body>
+</html>
